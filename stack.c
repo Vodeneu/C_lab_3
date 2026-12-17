@@ -31,6 +31,7 @@ int stack_push(Stack *s, int value) {
     }
     s->data[s->size] = value;
     s->size++;
+    return 0;
 }
 
 int stack_pop(Stack *s, int *out_value) {
