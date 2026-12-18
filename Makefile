@@ -17,5 +17,8 @@ input.o: input.c input.h stack.h
 file_io.o: file_io.c file_io.h stack.h input.h
 	gcc -c -o file_io.o file_io.c
 
-lab3: main.o stack.o input.o file_io.o
-	gcc -o lab3 main.o stack.o input.o file_io.o
+sort.o: sort.c sort.h stack.h
+	gcc -c -o sort.o sort.c
+
+lab3: main.o stack.o input.o file_io.o sort.o
+	gcc -o lab3 main.o stack.o input.o file_io.o sort.o
