@@ -12,8 +12,8 @@
 
 ## Запуск
 
-    ./lab3
-    ./lab3 --file data.txt
+    ./lab3.exe
+    ./lab3.exe --file data.txt
 
 ## Файлы
 stack.c (.h) - работа со стеком, реализация

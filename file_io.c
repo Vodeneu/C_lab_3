@@ -21,7 +21,7 @@ int write_stack_to_file(const char *filename, Stack *s) {
         }
     }
     while(stack_pop(temporary_stack, &value) == 0) {
-        fprintf(f, "%d", value);
+        fprintf(f, "%d ", value);
         if(stack_push(s, value) != 0) {
             stack_free(temporary_stack);
             fclose(f);
