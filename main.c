@@ -30,7 +30,7 @@ static int stack_print(Stack *s) {
 
 static int first_user_interactive(void) {
     printf("To work with sequence please enter the numbers separated by spaces: ");
-    char line[100];
+    char line[200];
     if (!fgets(line, sizeof(line), stdin)) return -1;
 
     Stack *s = stack_init();

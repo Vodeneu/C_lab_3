@@ -39,7 +39,7 @@ int read_file_and_write_to_stack(const char *filename, Stack *s) {
     FILE *f = fopen(filename, "r");
     if(!f) return -1;
     int all_numbers_in_stack = 0;
-    char line[100];
+    char line[7000];
     while(fgets(line, sizeof(line), f)) {
         int num_added_num = parse_line(line, s);
         if(num_added_num < 0) {
