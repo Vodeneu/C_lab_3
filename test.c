@@ -53,7 +53,7 @@ int main(void) {
     if(!results) return -1;
     fprintf(results, "size,insertion_sec,merge_sec\n");
 
-    printf("%-8s %-15s %-15s\n\n", "N", "insertion (s)", "merge (s)");
+    printf("%s %-15s %-15s\n\n", "N", "insertion (s)", "merge (s)");
 
     for(int i = 0; i < number_of_test_values; i++) {
         int current_size = size_of_test[i];

@@ -10,7 +10,7 @@ struct Stack {
 Stack *stack_init(void) {
     Stack *s = malloc(sizeof(Stack));
     if(!s) return NULL;
-    s->capacity = 8;
+    s->capacity = 16;
     s->size = 0;
     s->data = malloc(sizeof(int)*(s->capacity));
     if (!s->data) {

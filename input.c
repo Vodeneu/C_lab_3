@@ -4,8 +4,6 @@
 #include "input.h"
 #include "stack.h"
 
-#define INT_STR_MAX 12    /* INT_MIN = -2147483648 → 11 символов + '\0' = 12 байт */
-
 static int is_integer_number(const char *line) {
     if(!line || *line == '\0') return 0;
     const char *ch = line;
@@ -28,14 +26,14 @@ int parse_line(const char *line, Stack *s) {
         while (*ch && isspace((unsigned char)*ch)) ch++;
         if (!*ch) break;
 
-        const char *digit = ch;
+        const char *first_digit = ch;
         while (*ch && !isspace((unsigned char)*ch)) ch++;
 
-        char local_array[INT_STR_MAX];
-        int len = (int)(ch - digit);
+        char local_array[12];                           /* INT_MIN = -2147483648 → 11 символов + '\0' = 12 байт */
+        int len = (int)(ch - first_digit);
         if (len >= (int)sizeof(local_array)) return -1;
 
-        for (int i = 0; i < len; i++) local_array[i] = digit[i];
+        for (int i = 0; i < len; i++) local_array[i] = first_digit[i];
         local_array[len] = '\0';
 
         if (!is_integer_number(local_array)) return -1;
